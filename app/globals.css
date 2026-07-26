@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+:root {
+  --bg-page:     #fafaf9;
+  --bg-card:     #ffffff;
+  --bg-muted:    #f5f5f4;
+  --bg-muted2:   #e7e5e4;
+  --text-base:   #1c1917;
+  --text-sub:    #44403c;
+  --text-muted:  #78716c;
+  --text-faint:  #a8a29e;
+  --border:      #e7e5e4;
+  --border-faint:#f5f5f4;
+
+  --bg-blue-muted:   #eff6ff;
+  --bg-amber-muted:  #fffbeb;
+  --bg-red-muted:    #fef2f2;
+  --bg-green-muted:  #f0fdf4;
+  --bg-emerald-muted:#ecfdf5;
+  --bg-orange-muted: #fff7ed;
+  --bg-purple-muted: #faf5ff;
+  --bg-yellow-muted: #fefce8;
+}
+
+html.dark {
+  --bg-page:     #0f172a;
+  --bg-card:     #1e293b;
+  --bg-muted:    #334155;
+  --bg-muted2:   #475569;
+  --text-base:   #f1f5f9;
+  --text-sub:    #cbd5e1;
+  --text-muted:  #94a3b8;
+  --text-faint:  #64748b;
+  --border:      #334155;
+  --border-faint:#1e293b;
+
+  --bg-blue-muted:   #1e3a5f;
+  --bg-amber-muted:  #3d2c0a;
+  --bg-red-muted:    #3d1515;
+  --bg-green-muted:  #14312a;
+  --bg-emerald-muted:#0d2e22;
+  --bg-orange-muted: #3d2008;
+  --bg-purple-muted: #2d1f47;
+  --bg-yellow-muted: #332d00;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-base);
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.bg-white {
+  background-color: var(--bg-card) !important;
+  transition: background-color 0.25s;
+}
+
+.bg-stone-50  { background-color: var(--bg-muted)  !important; transition: background-color 0.25s; }
+.bg-stone-100 { background-color: var(--bg-muted)  !important; transition: background-color 0.25s; }
+.bg-stone-200 { background-color: var(--bg-muted2) !important; transition: background-color 0.25s; }
+
+.bg-blue-50    { background-color: var(--bg-blue-muted)    !important; }
+.bg-amber-50   { background-color: var(--bg-amber-muted)   !important; }
+.bg-red-50     { background-color: var(--bg-red-muted)     !important; }
+.bg-green-50   { background-color: var(--bg-green-muted)   !important; }
+.bg-emerald-50 { background-color: var(--bg-emerald-muted) !important; }
+.bg-orange-50  { background-color: var(--bg-orange-muted)  !important; }
+.bg-purple-50  { background-color: var(--bg-purple-muted)  !important; }
+.bg-yellow-50  { background-color: var(--bg-yellow-muted)  !important; }
+
+.text-stone-900, .text-stone-800 { color: var(--text-base)  !important; }
+.text-stone-700, .text-stone-600 { color: var(--text-sub)   !important; }
+.text-stone-500                   { color: var(--text-muted) !important; }
+.text-stone-400, .text-stone-300  { color: var(--text-faint) !important; }
+
+.border-stone-200, .border-stone-100 { border-color: var(--border)       !important; }
+.border-stone-50                      { border-color: var(--border-faint) !important; }
+
+.divide-stone-100 > * + * { border-color: var(--border) !important; }
+.divide-stone-50  > * + * { border-color: var(--border-faint) !important; }
+
+nav.sticky {
+  background-color: color-mix(in srgb, var(--bg-card) 90%, transparent) !important;
+  border-color: var(--border) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background-color 0.25s, border-color 0.25s;
+}
+
+input,
+textarea,
+select {
+  background-color: var(--bg-muted) !important;
+  border-color: var(--border) !important;
+  color: var(--text-base) !important;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-faint) !important;
+}
+
+thead,
+.bg-stone-50 th {
+  background-color: var(--bg-muted) !important;
+  color: var(--text-muted) !important;
+}
+
+tbody tr:hover {
+  background-color: var(--bg-muted) !important;
+}
+
+html.dark ::-webkit-scrollbar { width: 8px; background: var(--bg-muted); }
+html.dark ::-webkit-scrollbar-thumb { background: var(--bg-muted2); border-radius: 9999px; }
